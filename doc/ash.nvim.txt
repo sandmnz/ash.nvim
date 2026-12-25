@@ -1,0 +1,48 @@
+*ash.nvim.txt*    Colorscheme in warm grays and orange              *ash.nvim* *ash*
+
+==============================================================================
+USAGE                                                              *ash-usage*
+>lua
+    require("ash").setup()
+    vim.cmd.colorscheme("ash")
+<
+'background' selects the dark or light variant. Call `setup()` before
+|:colorscheme|.
+
+==============================================================================
+OPTIONS                                                          *ash-options*
+
+terminal_colors    (true)   |:terminal| colors.
+undercurl          (true)   Undercurl in spelling and diagnostics.
+underline          (true)   Underline in links.
+bold               (true)   Bold text.
+italic                      Italics by kind: `comments` and `emphasis` (true),
+                            `strings`, `operators` and `folds` (false).
+strikethrough      (true)   Strikethrough in deprecated code and Markdown.
+dim_inactive       (false)  Different background in unfocused windows.
+transparent_mode   (false)  Do not set a background: the terminal's shows.
+palette_overrides           Colors to change, per variant: >lua
+                                { dark = { accent = "#ff8800" }, light = {} }
+<
+overrides                   Groups to change or create, with |nvim_set_hl()|
+                            attributes: >lua
+                                { SignColumn = { bg = "#131210" } }
+<
+==============================================================================
+FUNCTIONS                                                      *ash-functions*
+
+setup({config})                                                  *ash.setup()*
+    Stores the options. Every call starts from the defaults.
+
+load()                                                            *ash.load()*
+    Applies the theme. This is what `:colorscheme ash` runs.
+
+get_palette({background})                                  *ash.get_palette()*
+    Returns the "dark" or "light" palette; the current one if omitted.
+
+==============================================================================
+LUALINE                                                          *ash-lualine*
+>lua
+    require("lualine").setup({ options = { theme = "ash" } })
+<
+ vim:tw=78:ts=8:ft=help:norl:
